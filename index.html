@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9dcc3" />
+
+<meta name="description" content="Cartinhas com Snoopy, Keroppi e Pochacco." />
+<meta property="og:title" content="Polenca Letters" />
+<meta property="og:description" content="Cartinhas com Snoopy, Keroppi e Pochacco." />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://aiwehdjwrtngjfibodcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<link rel="icon" type="image/png" href="assets/stickers/enfeite-coracao-vermelho.png" />
+<title>Polenca Letters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@400;700&family=Indie+Flower&family=Kalam:wght@400;700&family=Patrick+Hand&family=Shadows+Into+Light&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=20261215z13" />
+<script src="assets/boot.js?v=20261215z13"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="dog-wrap"><img class="dog" src="assets/stickers/snoopy-abraco.png" alt="Snoopy abraçando o Woodstock" decoding="async"><img class="dog-heart" src="assets/stickers/enfeite-coracao-rosa.png" alt="" aria-hidden="true" decoding="async"></span>
+    <div>
+      <h1>Polenca Letters</h1>
+      <p class="kicker">correio feito à mão</p>
+    </div>
+  </header>
+
+  <div class="mobile-top" role="banner">
+    <img class="mobile-dog" src="assets/stickers/snoopy-abraco.png" alt="" aria-hidden="true" decoding="async">
+    <span class="mobile-title">Polenca Letters</span>
+    <button type="button" class="mobile-icon-btn" id="mobileUndoBtn" aria-label="Desfazer última alteração"><img class="icn" src="assets/icons/undo-return.png" alt="" aria-hidden="true" decoding="async"></button>
+    <button type="button" class="mobile-icon-btn" id="mobileRedoBtn" aria-label="Refazer alteração desfeita"><img class="icn icn-flip" src="assets/icons/undo-return.png" alt="" aria-hidden="true" decoding="async"></button>
+    <button type="button" class="mobile-account-btn" id="mobileAccountBtn" aria-label="Entrar ou abrir minha conta"><img class="icn" src="assets/icons/user-cute.png" alt="" aria-hidden="true" decoding="async"><span id="mobileAccountLbl">Entrar</span></button>
+    <button type="button" class="mobile-send-btn" id="mobileSendBtn" aria-expanded="false" aria-controls="tab-enviar"><img class="icn" src="assets/icons/paper-plane.png" alt="" aria-hidden="true" decoding="async">Enviar</button>
+  </div>
+
+  <div class="layout">
+    <section class="stage" aria-label="Prévia da cartinha">
+      <div class="desk">
+        <div class="letter paper-pautado" id="letter">
+          <div class="tape tl"></div><div class="tape tr"></div>
+          <div class="letter-inner" id="letterInner">
+            <p class="to-line" id="toOut"></p>
+            <p class="msg" id="msgOut"></p>
+            <p class="from-line" id="fromOut"></p>
+          </div>
+          <div id="itemLayer"></div>
+          <div class="schedule-badge" id="scheduleBadge" role="status"></div>
+        </div>
+      </div>
+
+      <div class="action-bar" role="group" aria-label="Ações da cartinha">
+        <button type="button" class="primary" id="downloadBtn" aria-label="Baixar a cartinha como imagem PNG"><span class="ic"><img class="icn" src="assets/icons/inbox.png" alt="" aria-hidden="true" decoding="async"></span><span class="lbl">Baixar</span></button>
+        <button type="button" id="shareBtn" aria-label="Compartilhar a cartinha"><span class="ic"><img class="icn" src="assets/icons/paper-plane.png" alt="" aria-hidden="true" decoding="async"></span><span class="lbl lbl-full">Compartilhar</span><span class="lbl lbl-short">Enviar</span></button>
+        <button type="button" id="envelopeBtn" aria-label="Ver a cartinha dentro do envelope"><span class="ic"><img class="icn" src="assets/icons/envelope-cute.png" alt="" aria-hidden="true" decoding="async"></span><span class="lbl">Envelope</span></button>
+        <button type="button" id="linkBtn" aria-label="Gerar link e QR code da cartinha"><span class="ic"><img class="icn" src="assets/icons/link.png" alt="" aria-hidden="true" decoding="async"></span><span class="lbl">Link</span></button>
+        <button type="button" id="undoBtn" aria-label="Desfazer última alteração"><span class="ic"><img class="icn" src="assets/icons/undo-return.png" alt="" aria-hidden="true" decoding="async"></span><span class="lbl">Desfazer</span></button>
+        <button type="button" id="redoBtn" aria-label="Refazer alteração desfeita"><span class="ic"><img class="icn icn-flip" src="assets/icons/undo-return.png" alt="" aria-hidden="true" decoding="async"></span><span class="lbl">Refazer</span></button>
+      </div>
+    </section>
+
+    <section class="panel" id="editorPanel" aria-label="Editor">
+      <button type="button" class="drawer-handle" id="drawerHandle" aria-expanded="false" aria-controls="editorPanel" aria-label="Abrir ou fechar a gaveta de ferramentas"><span class="drawer-grip" aria-hidden="true"></span><span class="drawer-handle-lbl" id="drawerHandleLbl">Ferramentas</span></button>
+      <div class="tabs" role="tablist" aria-label="Ferramentas da cartinha">
+        <button type="button" role="tab" id="tabbtn-texto" data-tab="texto" aria-controls="tab-texto" aria-selected="true" tabindex="0"><img class="icn" src="assets/icons/chat.png" alt="" aria-hidden="true" decoding="async"><span>Texto</span></button>
+        <button type="button" role="tab" id="tabbtn-papel" data-tab="papel" aria-controls="tab-papel" aria-selected="false" tabindex="-1"><img class="icn" src="assets/icons/sticky-notes.png" alt="" aria-hidden="true" decoding="async"><span>Papel</span></button>
+        <button type="button" role="tab" id="tabbtn-letra" data-tab="letra" aria-controls="tab-letra" aria-selected="false" tabindex="-1"><img class="icn" src="assets/icons/signature.png" alt="" aria-hidden="true" decoding="async"><span>Letra</span></button>
+        <button type="button" role="tab" id="tabbtn-stickers" data-tab="stickers" aria-controls="tab-stickers" aria-selected="false" tabindex="-1"><img class="icn" src="assets/icons/star.png" alt="" aria-hidden="true" decoding="async"><span>Stickers</span></button>
+        <button type="button" role="tab" id="tabbtn-temas" data-tab="temas" aria-controls="tab-temas" aria-selected="false" tabindex="-1"><img class="icn" src="assets/icons/calendar.png" alt="" aria-hidden="true" decoding="async"><span>Temas</span></button>
+        <button type="button" role="tab" id="tabbtn-envelope" data-tab="envelope" aria-controls="tab-envelope" aria-selected="false" tabindex="-1"><img class="icn" src="assets/icons/envelope-cute.png" alt="" aria-hidden="true" decoding="async"><span>Envelope</span></button>
+        <button type="button" role="tab" id="tabbtn-enviar" data-tab="enviar" aria-controls="tab-enviar" aria-selected="false" tabindex="-1"><img class="icn" src="assets/icons/paper-plane.png" alt="" aria-hidden="true" decoding="async"><span>Enviar</span></button>
+      </div>
+
+      <div class="tabpage show" id="tab-texto" role="tabpanel" aria-labelledby="tabbtn-texto">
+        <label class="field" for="toIn">Para quem?</label>
+        <input type="text" id="toIn" maxlength="40" placeholder="Para você" autocomplete="off">
+        <label class="field" for="msgIn">Sua mensagem</label>
+        <textarea id="msgIn" maxlength="600" placeholder="Sua mensagem…"></textarea>
+        <label class="field" for="fromIn">Assinatura</label>
+        <input type="text" id="fromIn" maxlength="40" placeholder="Com carinho" autocomplete="off">
+        <div class="row">
+          <button type="button" class="btn" id="inspireBtn"><img class="icn" src="assets/icons/quote.png" alt="" aria-hidden="true" decoding="async">Me inspira</button>
+          <button type="button" class="btn" id="clearBtn">Limpar texto</button>
+          <button type="button" class="btn" id="newLetterBtn"><img class="icn" src="assets/icons/sticky-notes.png" alt="" aria-hidden="true" decoding="async">Nova cartinha</button>
+          <span class="count" id="count"></span>
+        </div>
+      </div>
+
+      <div class="tabpage" id="tab-papel" role="tabpanel" aria-labelledby="tabbtn-papel">
+        <div class="grid" id="paperGrid"></div>
+      </div>
+
+      <div class="tabpage" id="tab-letra" role="tabpanel" aria-labelledby="tabbtn-letra">
+        <label class="field">Fonte</label>
+        <div class="fonts" id="fontGrid"></div>
+        <label class="field">Tinta</label>
+        <div class="inks" id="inkRow"></div>
+        <div class="slider-row">
+          <label for="sizeRange">Tamanho</label>
+          <input type="range" id="sizeRange" min="18" max="38" value="26" step="1">
+          <span class="slider-val" id="sizeVal" aria-hidden="true">26</span>
+        </div>
+        <label class="field">Alinhamento</label>
+        <div class="align" id="alignRow">
+          <button type="button" data-align="left" aria-pressed="true">Esquerda</button>
+          <button type="button" data-align="center" aria-pressed="false">Centro</button>
+          <button type="button" data-align="right" aria-pressed="false">Direita</button>
+        </div>
+      </div>
+
+      <div class="tabpage" id="tab-stickers" role="tabpanel" aria-labelledby="tabbtn-stickers">
+        <div class="polaroid-block"><h3 class="section-title"><img class="icn icn-title" src="assets/icons/camera.png" alt="" aria-hidden="true" decoding="async">Foto polaroid</h3>
+        <div class="row">
+          <label class="btn primary" for="photoIn"><img class="icn" src="assets/icons/camera.png" alt="" aria-hidden="true" decoding="async">Colar uma foto</label>
+          <input type="file" id="photoIn" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" hidden>
+        </div>
+        <label class="field" for="captionIn" style="margin-top:14px">Legenda da foto</label>
+        <input type="text" id="captionIn" maxlength="40" placeholder="legenda" autocomplete="off">
+</div>
+        <div id="stickerGrid"></div>
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn" id="clearStickers"><img class="icn" src="assets/icons/trash-doodle.png" alt="" aria-hidden="true" decoding="async">Tirar stickers e fotos</button>
+        </div>
+      </div>
+
+      <div class="tabpage" id="tab-temas" role="tabpanel" aria-labelledby="tabbtn-temas">
+        <div id="themeList"></div>
+      </div>
+
+      <div class="tabpage" id="tab-envelope" role="tabpanel" aria-labelledby="tabbtn-envelope">
+        <h3 class="section-title"><img class="icn icn-title" src="assets/icons/envelope-cute.png" alt="" aria-hidden="true" decoding="async">Selo do envelope</h3>
+        <div class="stamps" id="stampRow"></div>
+        <div class="row">
+          <button type="button" class="btn" id="envelopeBtn2"><img class="icn" src="assets/icons/envelope-cute.png" alt="" aria-hidden="true" decoding="async">Ver envelope</button>
+        </div>
+
+        <h3 class="section-title"><img class="icn icn-title" src="assets/icons/trophy.png" alt="" aria-hidden="true" decoding="async">Coleção de selos</h3>
+        <p class="hint" id="collectionStatus" style="margin-top:0"></p>
+        <div class="progress" aria-hidden="true"><i id="collectionBar" style="width:0%"></i></div>
+        <div class="collection" id="collectionGrid"></div>
+
+        <h3 class="section-title"><img class="icn icn-title" src="assets/icons/alarm-clock.png" alt="" aria-hidden="true" decoding="async">Data do carimbo</h3>
+        <label class="field" for="scheduleIn">Data</label>
+        <input type="datetime-local" id="scheduleIn" lang="pt-BR" min="2020-01-01T00:00" max="2100-12-31T23:59">
+        <p class="hint schedule-error" id="scheduleError" role="alert" hidden></p>
+        <div class="row">
+          <button type="button" class="btn" id="clearScheduleBtn" disabled><img class="icn" src="assets/icons/close-red.png" alt="" aria-hidden="true" decoding="async">Limpar data</button>
+        </div>
+        <p class="hint" id="scheduleStatus">Carimbo: hoje.</p>
+        <p class="hint">Só muda a data do carimbo.</p>
+      </div>
+
+      <div class="tabpage" id="tab-enviar" role="tabpanel" aria-labelledby="tabbtn-enviar">
+        <div class="mobile-send-actions">
+          <button type="button" class="btn primary" id="mobileDownloadBtn"><img class="icn" src="assets/icons/inbox.png" alt="" aria-hidden="true" decoding="async">Baixar PNG</button>
+          <button type="button" class="btn" id="mobileShareBtn"><img class="icn" src="assets/icons/paper-plane.png" alt="" aria-hidden="true" decoding="async">Compartilhar imagem</button>
+          <button type="button" class="btn" id="mobileEnvelopeBtn"><img class="icn" src="assets/icons/envelope-cute.png" alt="" aria-hidden="true" decoding="async">Ver envelope</button>
+        </div>
+        <div class="send-card">
+          <h3><img class="icn icn-title" src="assets/icons/link.png" alt="" aria-hidden="true" decoding="async">Link</h3>
+          <button type="button" class="btn primary" id="linkBtn2"><img class="icn" src="assets/icons/link.png" alt="" aria-hidden="true" decoding="async">Gerar link</button>
+        </div>
+        <div class="send-card">
+          <h3><img class="icn icn-title" src="assets/icons/print.png" alt="" aria-hidden="true" decoding="async">Imprimir</h3>
+          <button type="button" class="btn" id="printBtn"><img class="icn" src="assets/icons/print.png" alt="" aria-hidden="true" decoding="async">Preparar pra imprimir</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="selOverlay" hidden>
+  <div class="sel-box" id="selBox">
+    <button type="button" class="sel-handle sel-nw" data-handle="resize" aria-label="Redimensionar: arraste pra mudar o tamanho"><span aria-hidden="true">⤡</span></button>
+    <button type="button" class="sel-handle sel-ne" data-handle="resize" aria-label="Redimensionar: arraste pra mudar o tamanho"><span aria-hidden="true">⤢</span></button>
+    <button type="button" class="sel-handle sel-sw" data-handle="resize" aria-label="Redimensionar: arraste pra mudar o tamanho"><span aria-hidden="true">⤢</span></button>
+    <button type="button" class="sel-handle sel-se" data-handle="resize" aria-label="Redimensionar: arraste pra mudar o tamanho"><span aria-hidden="true">⤡</span></button>
+    <span class="sel-stem" aria-hidden="true"></span>
+    <button type="button" class="sel-handle sel-rot" data-handle="rotate" aria-label="Girar: arraste em volta pra girar"><img class="icn" src="assets/icons/rotate-mint.png" alt="" aria-hidden="true" decoding="async"></button>
+  </div>
+  <div class="sel-bar" id="selBar" role="group" aria-label="Ações do item selecionado">
+    <button type="button" id="selDupe" aria-label="Duplicar o item selecionado"><img class="icn" src="assets/icons/documents.png" alt="" aria-hidden="true" decoding="async">Duplicar</button>
+    <button type="button" id="selFront" aria-label="Trazer o item pra frente"><img class="icn" src="assets/icons/up.png" alt="" aria-hidden="true" decoding="async">Frente</button>
+    <button type="button" id="selBack" aria-label="Mandar o item pra trás"><img class="icn icn-flip-v" src="assets/icons/up.png" alt="" aria-hidden="true" decoding="async">Trás</button>
+    <button type="button" id="selDelete" class="danger" aria-label="Apagar o item selecionado"><img class="icn" src="assets/icons/trash-doodle.png" alt="" aria-hidden="true" decoding="async">Apagar</button>
+  </div>
+</div>
+
+<div id="envOverlay" role="dialog" aria-modal="true" aria-label="Envelope da cartinha">
+  <div class="env-scene">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir o envelope">
+      <div class="env-peek"><img src="assets/stickers/enfeite-coracao-vermelho.png" alt="" loading="lazy" decoding="async"></div>
+      <img class="env-photo" src="assets/envelope-rosa.jpg" alt="" loading="lazy" decoding="async">
+      <div class="env-interior"></div>
+      <div class="env-flap"></div>
+      <div class="env-address" id="envAddress"></div>
+      <div class="env-from" id="envFrom"></div>
+      <img class="env-seal" src="assets/stickers/enfeite-coracao-vermelho.png" alt="" loading="lazy" decoding="async">
+      <div class="env-stamp"><img id="envStampImg" alt="" decoding="async"></div>
+      <div class="env-postmark"><span>POLENCA</span><span class="pm-date" id="envPostmarkDate"></span><span>★ LETTERS ★</span></div>
+    </div>
+    <div class="env-letter-wrap" id="envLetterWrap"></div>
+    <p class="env-hint" id="envHint">Toque pra abrir</p>
+    <div class="env-actions">
+      <button type="button" class="btn" id="envReplayBtn" hidden><img class="icn" src="assets/icons/rotate-mint.png" alt="" aria-hidden="true" decoding="async">Abrir de novo</button>
+      <button type="button" class="btn primary" id="envCloseBtn"><img class="icn" src="assets/icons/chat.png" alt="" aria-hidden="true" decoding="async">Voltar</button>
+      <button type="button" class="env-make" id="envMakeBtn" hidden>Fazer a minha</button>
+    </div>
+  </div>
+</div>
+
+<div id="sendOverlay" role="dialog" aria-modal="true" aria-label="Link e QR code da cartinha">
+  <div class="sheet">
+    <h2 class="dlg-head"><img class="icn icn-title" src="assets/icons/link.png" alt="" aria-hidden="true" decoding="async">Link da cartinha</h2>
+    <div class="dlg-body">
+    <label class="field" for="linkExpiry">Validade</label>
+    <select id="linkExpiry">
+      <option value="0" selected>Sem expiração</option>
+      <option value="1">Expira em 1 dia</option>
+      <option value="7">Expira em 7 dias</option>
+      <option value="30">Expira em 30 dias</option>
+      <option value="90">Expira em 90 dias</option>
+    </select>
+    <p class="hint" id="expiryHint">Mudar gera link novo.</p>
+    <label class="field" for="linkOut">Link</label>
+    <input type="text" id="linkOut" readonly autocomplete="off">
+    <div class="row">
+      <button type="button" class="btn primary" id="copyLinkBtn">Copiar link</button>
+      <button type="button" class="btn" id="shareLinkBtn"><img class="icn" src="assets/icons/paper-plane.png" alt="" aria-hidden="true" decoding="async">Compartilhar link</button>
+    </div>
+    <div class="warn" id="linkWarn" role="status"></div>
+    <div class="row" id="revokeRow" hidden>
+      <button type="button" class="btn" id="revokeLinkBtn"><img class="icn" src="assets/icons/close-red.png" alt="" aria-hidden="true" decoding="async">Revogar este link</button>
+    </div>
+    <p class="hint" id="linkHint"></p>
+    <div id="qrWrap">
+      <canvas id="qrCanvas" width="720" height="720" aria-label="QR code da cartinha"></canvas>
+      <p class="qr-off-note" id="qrOffNote" hidden>QR desativado</p>
+      <p class="hint" id="qrHint">Escaneie pra abrir</p>
+    </div>
+    </div>
+    <div class="row dlg-foot">
+      <button type="button" class="btn" id="downloadQrBtn">Baixar QR</button>
+      <button type="button" class="btn" id="printBtn2"><img class="icn" src="assets/icons/print.png" alt="" aria-hidden="true" decoding="async">Imprimir pra dobrar</button>
+      <button type="button" class="btn" id="sendCloseBtn"><img class="icn" src="assets/icons/close-red.png" alt="" aria-hidden="true" decoding="async">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div id="shareOverlay" role="dialog" aria-modal="true" aria-label="Compartilhar imagem da cartinha">
+  <div class="sheet share-sheet">
+    <h2 class="dlg-head"><img class="icn icn-title" src="assets/icons/paper-plane.png" alt="" aria-hidden="true" decoding="async">Compartilhar imagem</h2>
+    <div class="dlg-body share-options">
+      <button type="button" class="btn primary" id="shareNativeBtn"><img class="icn" src="assets/icons/paper-plane.png" alt="" aria-hidden="true" decoding="async">Compartilhar</button>
+      <button type="button" class="btn" id="shareXBtn"><img class="icn" src="assets/icons/x-twitter.png" alt="" aria-hidden="true" decoding="async">Postar no X</button>
+      <button type="button" class="btn" id="shareDownloadBtn"><img class="icn" src="assets/icons/inbox.png" alt="" aria-hidden="true" decoding="async">Baixar PNG</button>
+    </div>
+    <div class="row dlg-foot">
+      <button type="button" class="btn" id="shareCloseBtn"><img class="icn" src="assets/icons/close-red.png" alt="" aria-hidden="true" decoding="async">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div id="printOverlay" role="dialog" aria-modal="true" aria-label="Imprimir a cartinha pra dobrar">
+  <div class="print-wrap" style="width:min(760px,100%);margin:auto 0">
+    <div class="sheet no-print print-head" style="max-width:none;margin-bottom:14px">
+      <h2><img class="icn icn-title" src="assets/icons/print.png" alt="" aria-hidden="true" decoding="async">Imprimir pra dobrar</h2>
+      <p>2 folhas A4. Imprima em 100%.</p>
+      <div class="row">
+        <button type="button" class="btn primary" id="doPrintBtn"><img class="icn" src="assets/icons/print.png" alt="" aria-hidden="true" decoding="async">Imprimir</button>
+        <button type="button" class="btn" id="printCloseBtn"><img class="icn" src="assets/icons/close-red.png" alt="" aria-hidden="true" decoding="async">Fechar</button>
+      </div>
+    </div>
+    <div id="printScaleWrap"><div id="printSheet">
+      <div class="print-page">
+        <h3 class="no-print">Folha 1</h3>
+        <img id="printLetterImg" alt="Cartinha pronta pra imprimir">
+        <p class="fold-note">recorte · dobre ao meio</p>
+      </div>
+      <div class="print-page">
+        <h3 class="no-print">Folha 2</h3>
+        <div class="env-net" aria-label="Molde do envelope com linhas de dobra">
+          <div class="net-piece net-top"></div>
+          <div class="net-piece net-bottom"></div>
+          <div class="net-piece net-left"></div>
+          <div class="net-piece net-right"></div>
+          <div class="net-front">
+            <div class="nf-stamp"><img id="printStampImg" alt=""></div>
+            <div class="nf-addr" id="printAddr"></div>
+            <div class="nf-from" id="printFrom"></div>
+          </div>
+          <span class="net-label" style="left:70mm;top:20mm;width:46mm">aba que fecha</span>
+          <span class="net-label" style="left:70mm;top:156mm;width:46mm">cole aqui</span>
+          <span class="net-label" style="left:0;top:88mm;width:18mm">cole</span>
+          <span class="net-label" style="left:168mm;top:88mm;width:18mm">cole</span>
+        </div>
+        <ol>
+          <li>Recorte o molde.</li>
+          <li>Dobre e cole as abas.</li>
+          <li>Coloque a cartinha dentro.</li>
+          <li>Feche a aba de cima.</li>
+        </ol>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<div id="recipientGate" role="dialog" aria-modal="true" aria-label="Cartinha recebida">
+  <div class="gate-card">
+    <img class="gate-envelope" src="assets/icons/envelope-cute.png" alt="" decoding="async">
+    <p class="gate-title" id="gateTitle">Chegou uma cartinha</p>
+    <p class="gate-msg" id="gateMsg">Abrindo o envelope…</p>
+    <button type="button" class="env-make" id="gateMakeBtn" hidden>Fazer a minha</button>
+  </div>
+</div>
+
+<div id="confirmOverlay" role="alertdialog" aria-modal="true" aria-labelledby="confirmMsg">
+  <div class="confirm-card">
+    <p class="confirm-msg" id="confirmMsg"></p>
+    <div class="row confirm-actions">
+      <button type="button" class="btn" id="confirmCancelBtn">Cancelar</button>
+      <button type="button" class="btn primary" id="confirmOkBtn">Sim</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<!-- QR encoder: qrcode-generator 1.4.4 by Kazuhiko Arase (MIT) -->
+<script src="assets/qrcode.js?v=20261215z13"></script>
+
+<script src="assets/app.js?v=20261215z13"></script>
+<script src="assets/auth.js?v=20261215z13"></script>
+<script src="assets/mobile.js?v=20261215z13"></script>
+<script src="assets/text-tap.js?v=20261215z13"></script>
+</body>
+</html>
