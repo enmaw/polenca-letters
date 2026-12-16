@@ -1297,12 +1297,12 @@ padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + var(--safe-b))}
 @media(min-width:761px){
 html,body{height:100dvh}
 body{overflow:hidden}
-.wrap{height:100dvh;max-width:1440px;display:flex;flex-direction:column;padding:14px 18px 16px}
+.wrap{height:100dvh;max-width:1500px;display:flex;flex-direction:column;padding:14px 18px 16px}
 header.top{flex:none;align-items:center;margin:0 2px 12px}
 .dog-wrap .dog{width:62px;height:62px}
 header.top h1{font-size:clamp(40px,4.5vw,54px)}
 header.top p.kicker{margin-top:8px;font-size:14px;padding:4px 10px 3px}
-.layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,460px);gap:20px;align-items:stretch}
+.layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,500px);gap:20px;align-items:stretch}
 .stage{min-height:0;height:100%}
 .desk{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:18px 12px}
 .letter{width:min(480px,100%,calc((100dvh - 244px)*.769));min-width:200px}
@@ -1313,19 +1313,27 @@ header.top p.kicker{margin-top:8px;font-size:14px;padding:4px 10px 3px}
 .action-bar{flex:none}
 .panel{height:100%;min-height:0;position:static;max-height:none;transform:none}
 .panel .tabpage.show{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-top:12px;padding-right:4px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.stickers{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.stk-btn img{width:62px;height:62px}
+.swatch .thumb{height:70px}
+.theme-stickers,.collection{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
 }
 @media(min-width:761px) and (max-width:1100px){
 .wrap{padding:12px 12px 14px}
-.layout{grid-template-columns:minmax(0,1fr) 360px;gap:14px}
+.layout{grid-template-columns:minmax(0,1fr) 390px;gap:14px}
 header.top h1{font-size:40px}
 .dog-wrap .dog{width:54px;height:54px}
 header.top p.kicker{font-size:12.5px}
 .letter{width:min(480px,100%,calc((100dvh - 232px)*.769))}
 .tabs button{font-size:10.5px}
 .tabs button .icn{width:20px;height:20px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.swatch .thumb{height:64px}
+.theme-stickers,.collection{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
 }
 @media(min-width:761px) and (max-width:920px){
-.layout{grid-template-columns:minmax(0,1fr) 320px;gap:12px}
+.layout{grid-template-columns:minmax(0,1fr) 360px;gap:12px}
 .action-bar button .lbl{display:none}
 .action-bar button{padding:8px 10px}
 }
