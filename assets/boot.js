@@ -42,7 +42,7 @@ var toL=wrapLines((s.to||"").trim()||"Para você",fitCtx,386);
 var fromL=wrapLines((s.from||"").trim()||"Com carinho",fitCtx,386);
 fitCtx.font="400 "+fs+"px '"+fam+"', cursive";
 var msgL=wrapLines(s.msg||"Sua mensagem…",fitCtx,386);
-var used=toL*fs*0.95*1.2+10+msgL*fs*1.35+12+fromL*fs*0.95*1.2;
+var used=toL*fs*0.95*1.2+10+msgL*fs*(s.lineSpacing==="apertado"?1.15:s.lineSpacing==="solto"?1.6:1.35)+12+fromL*fs*0.95*1.2;
 if(used<=462)return fs;
 }
 return 9;

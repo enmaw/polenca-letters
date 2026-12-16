@@ -911,6 +911,12 @@ syncNote = "Sem sincronizar agora.";
       (syncNote || "Sincronizado.") + " Envios: " + stamps.count + "."));
     body.appendChild(statusLine);
 
+    body.appendChild(sectionTitle("inbox", "Cartinhas guardadas"));
+    var savedBox = el("div", "account-saved");
+    savedBox.appendChild(el("p", "hint", "Carregando…"));
+    body.appendChild(savedBox);
+    renderSaved(savedBox);
+
     body.appendChild(sectionTitle("link", "Meus links"));
     var linksBox = el("div", "account-links");
     body.appendChild(linksBox);
@@ -1041,6 +1047,56 @@ syncNote = "Sem sincronizar agora.";
     return item;
   }
 
+  function renderSaved(box) {
+    accountCall({ action: "list-saved" }).then(function (data) {
+      var items = (data && (data.letters || data.saved)) || [];
+      box.textContent = "";
+      if (!items.length) {
+        box.appendChild(el("p", "hint", "Nenhuma ainda. Quando receber uma cartinha, toque em Guardar."));
+        return;
+      }
+      var list = el("div", "saved-list");
+      items.forEach(function (it) {
+        var row = el("div", "saved-item");
+        var who = el("span", "saved-who", it.sender ? "De " + it.sender : "Cartinha");
+        var when = el("span", "saved-when", fmtDate(it.createdAt));
+        var open = btn("btn", "envelope-cute", "Abrir");
+        open.addEventListener("click", function () {
+          open.disabled = true;
+          accountCall({ action: "get-saved", id: it.id }).then(function (res) {
+            if (res && res.payload && window.PolencaEditor &&
+                window.PolencaEditor.applyState(res.payload)) {
+              hideOverlay(linksOverlay);
+              toast("Cartinha aberta.");
+            } else toast("Não deu pra abrir.");
+          }).catch(function () { toast("Não deu pra abrir."); })
+            .then(function () { open.disabled = false; });
+        });
+        var del = btn("btn", "trash-doodle", "Apagar");
+        del.addEventListener("click", function () {
+          if (del.dataset.confirm !== "1") {
+            del.dataset.confirm = "1";
+            del.textContent = "Confirmar?";
+            setTimeout(function () { del.dataset.confirm = ""; del.textContent = "Apagar"; }, 4000);
+            return;
+          }
+          del.disabled = true;
+          accountCall({ action: "delete-saved", id: it.id }).then(function () {
+            row.remove();
+            toast("Apagada.");
+          }).catch(function () { del.disabled = false; toast("Não deu pra apagar."); });
+        });
+        row.appendChild(who); row.appendChild(when);
+        row.appendChild(open); row.appendChild(del);
+        list.appendChild(row);
+      });
+      box.appendChild(list);
+    }).catch(function () {
+      box.textContent = "";
+      box.appendChild(el("p", "hint", "Não deu pra carregar as guardadas."));
+    });
+  }
+
   function renderLinks(body, links) {
     if (!links.length) {
       body.appendChild(el("p", "hint", "Nenhum link ainda."));
@@ -1079,7 +1135,6 @@ syncNote = "Sem sincronizar agora.";
 
   session = loadSession();
   syncPublicApi();
-  if (isRecipient) return;
   buildUi();
   handleAuthReturn();
   if (session) {
@@ -1087,7 +1142,7 @@ syncNote = "Sem sincronizar agora.";
     if (session.expires_at <= nowSec() + 30) refreshSession();
     else loadAccount();
   }
-  window.addEventListener("polenca:draft-changed", scheduleDraftPush);
+  if (!isRecipient) window.addEventListener("polenca:draft-changed", scheduleDraftPush);
   window.addEventListener("polenca:stamps-changed", function () {
     clearTimeout(stampsTimer);
     stampsTimer = setTimeout(function () { pushStamps(); }, 800);
