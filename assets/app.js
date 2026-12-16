@@ -146,6 +146,7 @@ temNova=false;pontinho();try{localStorage.setItem(chave,NOVIDADES[0].id)}catch(e
 function fechar(){o("newsOverlay").classList.remove("show");De("newsOverlay")}
 ["newsBtn","mobileNewsBtn"].forEach(function(id){var el=o(id);if(el)el.addEventListener("click",abrir)});
 o("newsCloseBtn").addEventListener("click",fechar);
+o("newsXBtn").addEventListener("click",fechar);
 o("newsOverlay").addEventListener("click",function(e){if(e.target===o("newsOverlay"))fechar()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&o("newsOverlay").classList.contains("show"))fechar()});
 pontinho()})();

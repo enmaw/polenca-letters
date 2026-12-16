@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@400;700&family=Indie+Flower&family=Kalam:wght@400;700&family=Patrick+Hand&family=Shadows+Into+Light&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=20261215z17" />
-<script src="assets/boot.js?v=20261215z17"></script>
+<link rel="stylesheet" href="assets/app.css?v=20261215z18" />
+<script src="assets/boot.js?v=20261215z18"></script>
 </head>
 <body>
 <div class="wrap">
@@ -27,7 +27,9 @@
       <h1>Polenca Letters</h1>
       <p class="kicker">correio feito à mão</p>
     </div>
-    <button type="button" class="news-btn" id="newsBtn"><img class="icn" src="assets/icons/gift.png" alt="" aria-hidden="true" decoding="async">Novidades<span class="news-dot" id="newsDot" hidden></span></button>
+    <div class="header-actions" id="headerActions">
+      <button type="button" class="btn account-btn news-btn" id="newsBtn"><img class="icn" src="assets/icons/gift.png" alt="" aria-hidden="true" decoding="async">Novidades<span class="news-dot" id="newsDot" hidden></span></button>
+    </div>
   </header>
 
   <div class="mobile-top" role="banner">
@@ -332,9 +334,10 @@
 
 <div id="newsOverlay" role="dialog" aria-modal="true" aria-label="Novidades">
   <div class="sheet news-sheet">
+    <button type="button" class="news-x" id="newsXBtn" aria-label="Fechar novidades"><img class="icn" src="assets/icons/close-red.png" alt="" aria-hidden="true" decoding="async"></button>
     <h2 class="dlg-head"><img class="icn icn-title" src="assets/icons/gift.png" alt="" aria-hidden="true" decoding="async">Novidades</h2>
     <ul class="news-list" id="newsList"></ul>
-    <div class="row dlg-foot">
+    <div class="row dlg-foot news-foot">
       <button type="button" class="btn primary" id="newsCloseBtn">Entendi</button>
     </div>
   </div>
@@ -342,11 +345,11 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 <!-- QR encoder: qrcode-generator 1.4.4 by Kazuhiko Arase (MIT) -->
-<script src="assets/qrcode.js?v=20261215z17"></script>
+<script src="assets/qrcode.js?v=20261215z18"></script>
 
-<script src="assets/app.js?v=20261215z17"></script>
-<script src="assets/auth.js?v=20261215z17"></script>
-<script src="assets/mobile.js?v=20261215z17"></script>
-<script src="assets/text-tap.js?v=20261215z17"></script>
+<script src="assets/app.js?v=20261215z18"></script>
+<script src="assets/auth.js?v=20261215z18"></script>
+<script src="assets/mobile.js?v=20261215z18"></script>
+<script src="assets/text-tap.js?v=20261215z18"></script>
 </body>
 </html>

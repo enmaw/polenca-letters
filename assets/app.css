@@ -1329,26 +1329,35 @@ button.col-item{background:none;border:0;padding:0;margin:0;width:100%;
   url(papers/papel-branco.jpg) center/cover no-repeat #f3eafd;
   border:8px solid #5a3c8c;outline:3px dashed rgba(240,140,40,.55);outline-offset:-18px;}
 
-.news-btn{position:relative;margin:12px 0 0 auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
-  background:transparent;border:2px dashed var(--line);border-radius:3px;padding:5px 10px;cursor:pointer;
-  font-family:"Patrick Hand",cursive;font-size:15px;color:var(--ink);}
-.news-btn .icn{width:20px;height:20px;}
-.news-dot{position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;
-  background:var(--accent);border:2px solid var(--card);}
+.header-actions{margin:12px 0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+.header-actions .account-bar{margin:0;}
+.news-btn{position:relative;cursor:pointer;}
+.news-btn .icn{width:22px;height:22px;}
+.news-dot{position:absolute;top:-6px;right:-6px;width:13px;height:13px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--card);box-shadow:1px 1px 0 rgba(62,44,26,.35);}
 .news-dot[hidden]{display:none;}
 #newsOverlay{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
-  padding:16px;background:rgba(46,32,24,.86);}
+  padding:24px;background:rgba(46,32,24,.86);}
 #newsOverlay.show{display:flex;}
-.news-sheet{max-width:420px;width:100%;max-height:calc(100dvh - 36px);overflow-y:auto;}
-.news-list{list-style:none;margin:6px 0 14px;padding:0;}
-.news-list li{padding:9px 2px;border-bottom:2px dashed var(--line);font-size:16px;line-height:1.35;}
+.news-sheet{position:relative;max-width:560px;width:100%;max-height:calc(100dvh - 48px);overflow-y:auto;padding:26px 30px 24px;}
+.news-x{position:absolute;top:10px;right:10px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;border:0;border-radius:4px;cursor:pointer;padding:0;}
+.news-x:hover{background:var(--bg2);}
+.news-x .icn{width:24px;height:24px;}
+.news-list{list-style:none;margin:8px 0 18px;padding:0;}
+.news-list li{padding:11px 2px;border-bottom:2px dashed var(--line);font-size:16.5px;line-height:1.4;}
 .news-list li:last-child{border-bottom:0;}
 .news-list .news-when{display:block;font-family:"Special Elite",monospace;font-size:12px;color:var(--muted);margin-bottom:2px;}
+.news-foot{justify-content:flex-end;margin-bottom:0;}
+.news-foot .btn{min-width:150px;min-height:48px;justify-content:center;font-size:16px;}
 @media(max-width:760px){
+  .header-actions{display:none;}
   .news-btn{display:none;}
+  .news-sheet{padding:22px 20px 18px;}
+  .news-foot .btn{flex:1;}
   .mobile-news-btn{position:relative;}
   #newsOverlay{height:var(--vvh,100dvh);max-height:var(--vvh,100dvh);z-index:125;
     padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + var(--safe-b));}
   .news-sheet{max-height:100%;}
 }
-@media print{ .news-btn,#newsOverlay{display:none !important;} }
+@media print{ .header-actions,.news-btn,#newsOverlay{display:none !important;} }

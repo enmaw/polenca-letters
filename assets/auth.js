@@ -234,8 +234,10 @@
   function buildUi() {
     accountBar = el("div", "account-bar");
     accountBar.id = "accountBar";
+    var actions = document.getElementById("headerActions");
     var header = document.querySelector("header.top");
-    if (header) header.appendChild(accountBar);
+    if (actions) actions.appendChild(accountBar);
+    else if (header) header.appendChild(accountBar);
 
     var enviar = document.getElementById("tab-enviar");
     if (enviar) {
