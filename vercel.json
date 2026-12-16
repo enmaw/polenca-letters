@@ -189,6 +189,23 @@
         }
       ],
       "source": "/assets/extra.js"
+    },
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, max-age=0"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ],
+      "source": "/c/:token"
     }
   ],
   "rewrites": [
@@ -199,6 +216,10 @@
     {
       "destination": "/",
       "source": "/carta/:token"
+    },
+    {
+      "destination": "/",
+      "source": "/c/:token"
     }
   ],
   "trailingSlash": false

@@ -131,6 +131,8 @@
           letter.appendChild(pm);
         }
         pm.hidden = !s.postmarkOn;
+        var badge = letter.querySelector(".schedule-badge");
+        if (badge) badge.style.display = s.postmarkOn ? "" : "none";
         pm.querySelector(".pm-date").textContent = postmarkText(s);
       }
       window.PolencaExtra.envelope(s);
@@ -178,26 +180,26 @@
         a.save();
         if (s.washi === "xadrez") {
           a.fillStyle = "rgba(244,150,180,.35)";
-          a.fillRect(0, 0, e, 34 * n); a.fillRect(0, t - 34 * n, e, 34 * n);
+          a.fillRect(0, 0, e, 24 * n); a.fillRect(0, t - 24 * n, e, 24 * n);
           a.fillStyle = "rgba(255,255,255,.45)";
-          for (var x = 0; x < e; x += 44 * n) { a.fillRect(x, 0, 22 * n, 34 * n); a.fillRect(x, t - 34 * n, 22 * n, 34 * n); }
+          for (var x = 0; x < e; x += 44 * n) { a.fillRect(x, 0, 22 * n, 24 * n); a.fillRect(x, t - 24 * n, 22 * n, 24 * n); }
         } else {
           a.fillStyle = cores[s.washi] || cores.rosa;
-          a.fillRect(0, 0, e, 34 * n); a.fillRect(0, t - 34 * n, e, 34 * n);
+          a.fillRect(0, 0, e, 24 * n); a.fillRect(0, t - 24 * n, e, 24 * n);
         }
         a.restore();
       }
       if (s.postmarkOn) {
         a.save();
-        a.translate(e - 92 * n, 86 * n); a.rotate(-0.14);
+        a.translate(e - 70 * n, 66 * n); a.rotate(-0.14);
         a.strokeStyle = "rgba(90,60,40,.75)"; a.lineWidth = 2.5 * n;
-        a.beginPath(); a.arc(0, 0, 52 * n, 0, 7); a.stroke();
-        a.beginPath(); a.arc(0, 0, 44 * n, 0, 7); a.stroke();
+        a.beginPath(); a.arc(0, 0, 38 * n, 0, 7); a.stroke();
+        a.beginPath(); a.arc(0, 0, 31 * n, 0, 7); a.stroke();
         a.fillStyle = "rgba(90,60,40,.85)"; a.textAlign = "center"; a.textBaseline = "middle";
-        a.font = "700 " + 15 * n + "px 'Special Elite', monospace";
-        a.fillText("POLENCA", 0, -20 * n);
+        a.font = "700 " + 11 * n + "px 'Special Elite', monospace";
+        a.fillText("POLENCA", 0, -15 * n);
         a.fillText(postmarkText(s), 0, 0);
-        a.fillText("★ LETTERS ★", 0, 20 * n);
+        a.fillText("★ LETTERS ★", 0, 15 * n);
         a.restore();
       }
     }
@@ -358,7 +360,8 @@
       });
       var ov = document.getElementById("newsOverlay");
       ov.classList.add("show");
-      document.getElementById("newsCloseBtn").focus();
+      var sheet=ov.querySelector(".news-sheet"); if(sheet)sheet.scrollTop=0; ul.scrollTop=0;
+      document.getElementById("newsCloseBtn").focus({preventScroll:true});
       temNova = false; pontinho();
       try { localStorage.setItem(chave, NOVIDADES[0].id); } catch (e) {}
     }
@@ -377,6 +380,29 @@
       if (e.key === "Escape") fechar();
     });
     pontinho();
+  }
+
+  function syncPrint() {
+    var s = state(), net = document.querySelector(".env-net");
+    if (!net) return;
+    net.dataset.color = s.envColor || "rosa";
+    var addr = document.getElementById("printAddr");
+    if (addr) addr.style.fontFamily = s.envFont ? "'" + FAM[s.envFont] + "', cursive" : "";
+    var seal = net.querySelector(".nf-seal");
+    if (s.seal) {
+      if (!seal) {
+        seal = el("img", "nf-seal"); seal.alt = "";
+        net.querySelector(".net-front").appendChild(seal);
+      }
+      seal.src = "assets/seals/lacre-" + s.seal + ".png";
+      seal.hidden = false;
+    } else if (seal) seal.hidden = true;
+  }
+  var printOv = document.getElementById("printOverlay");
+  if (printOv && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (printOv.classList.contains("show")) syncPrint();
+    }).observe(printOv, { attributes: true, attributeFilter: ["class"] });
   }
 
   buildControls();

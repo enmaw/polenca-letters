@@ -259,7 +259,7 @@
     if (!mq.matches || !open) return;
     var t = e.target;
     if (t.closest && (t.closest(".stk-btn") || t.closest(".theme-stickers button"))) {
-      setTimeout(closeDrawer, 60);
+      closeDrawer();
     }
   }, true);
   var photoIn = document.getElementById("photoIn");

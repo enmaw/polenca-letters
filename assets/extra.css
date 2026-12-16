@@ -55,3 +55,38 @@ html.recipient-mode .account-overlay.show{display:flex !important;z-index:130}
 @media (max-width:760px){
 .env-preview .envelope{width:min(94vw,max(150px,calc((var(--vvh,100dvh) - 52px - var(--drawer-h,96px) - 40px)*1.412)))}
 }
+/* correcoes varredura z28 */
+/* papel com borda: sombra interna em vez de border, texto nao estoura */
+.letter.paper-natal{border:0;box-shadow:0 14px 30px rgba(60,35,5,.35),inset 0 0 0 8px #1e7a4f}
+.letter.paper-namorados,.letter.paper-maes{border:0;box-shadow:0 14px 30px rgba(60,35,5,.35),inset 0 0 0 8px #e75480}
+.letter.paper-pascoa{border:0;box-shadow:0 14px 30px rgba(60,35,5,.35),inset 0 0 0 8px #b48ce0}
+.letter.paper-ano-novo{border:0;box-shadow:0 14px 30px rgba(60,35,5,.35),inset 0 0 0 8px #c9a227}
+.letter.paper-carnaval{border:0;box-shadow:0 14px 30px rgba(60,35,5,.35),inset 0 0 0 8px #7c3f8c}
+.letter.paper-junina{border:0;box-shadow:0 14px 30px rgba(60,35,5,.35),inset 0 0 0 8px #d63a2f}
+.letter.paper-halloween{border:0;box-shadow:0 14px 30px rgba(60,35,5,.35),inset 0 0 0 8px #5a3c8c}
+/* carimbo discreto e escalando com a folha */
+.letter-postmark{top:calc(46px*var(--letter-scale,1));right:calc(24px*var(--letter-scale,1));width:calc(76px*var(--letter-scale,1));height:calc(76px*var(--letter-scale,1));font-size:calc(10px*var(--letter-scale,1));border-width:2px;opacity:.85}
+.env-letter-postmark[hidden]{display:none}
+/* washi mais fina, sem cobrir assinatura */
+.letter[data-washi]:not([data-washi=""])::after,.letter[data-washi]:not([data-washi=""])::before{height:calc(24px*var(--letter-scale,1))}
+.letter[data-washi]:not([data-washi=""]) .letter-inner{padding-top:52px;padding-bottom:44px}
+/* lacre dentro do envelope */
+.env-seal.wax{width:64px;height:64px}
+.envelope .env-seal{top:82%}
+/* imprimir folha 2: cor, lacre */
+.env-net[data-color="creme"] .net-piece,.env-net[data-color="creme"] .net-front{filter:sepia(.35) saturate(.45) brightness(1.14)}
+.env-net[data-color="azul"] .net-piece,.env-net[data-color="azul"] .net-front{filter:hue-rotate(185deg) saturate(.75)}
+.env-net[data-color="verde"] .net-piece,.env-net[data-color="verde"] .net-front{filter:hue-rotate(95deg) saturate(.65)}
+.env-net[data-color="lilas"] .net-piece,.env-net[data-color="lilas"] .net-front{filter:hue-rotate(55deg) saturate(.8)}
+.net-front .nf-seal{position:absolute;left:50%;bottom:6mm;width:20mm;height:20mm;object-fit:contain;transform:translateX(-50%) rotate(-6deg)}
+.net-front .nf-seal[hidden]{display:none}
+@media (max-width:760px){
+/* toast abaixo da barra superior */
+#toast{top:calc(60px + env(safe-area-inset-top,0px)) !important;bottom:auto}
+/* gaveta: respiro no fim do conteudo */
+.panel .tabpage{padding-bottom:96px}
+/* novidades: titulo sempre visivel ao abrir */
+#newsOverlay{padding:64px 14px 14px;align-items:flex-start}
+.news-sheet{max-height:calc(100dvh - 78px);padding:20px 20px 18px}
+.env-seal.wax{width:min(58px,15vw);height:min(58px,15vw)}
+}
