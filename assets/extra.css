@@ -39,3 +39,19 @@
 .saved-item .saved-who{flex:1;min-width:0;font-family:"Caveat",cursive;font-size:23px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .saved-item .saved-when{font-family:"Special Elite",monospace;font-size:12px;color:var(--muted)}
 html.recipient-mode .account-overlay.show{display:flex !important;z-index:130}
+/* envelope na mesa na aba Envelope: mesmo envelope, so menor */
+.env-preview{display:none;width:100%;justify-content:center;align-items:center}
+.desk.show-envelope>.letter{display:none}
+.desk.show-envelope .env-preview{display:flex}
+.env-preview .envelope{margin:0;min-width:0;width:min(560px,100%,max(240px,calc((100dvh - 206px)*1.412)));cursor:default;transform:rotate(-.6deg);pointer-events:none;container-type:inline-size}
+.env-preview .env-photo{box-shadow:4px 6px 0 rgba(62,44,26,.35)}
+.env-preview .env-address{font-size:8.3cqw}
+.env-preview .env-from{font-size:4.4cqw;left:3.8cqw;bottom:2.7cqw}
+.env-preview .env-seal{width:10.8cqw}
+.env-preview .env-seal.wax{width:15.4cqw;height:15.4cqw}
+.env-preview .env-stamp{width:15cqw;top:2.9cqw;right:3.3cqw;padding:1cqw}
+.env-preview .env-postmark{width:18.3cqw;height:18.3cqw;top:3.8cqw;right:20.4cqw;font-size:2.2cqw}
+.env-preview .env-postmark .pm-date{font-size:2.7cqw}
+@media (max-width:760px){
+.env-preview .envelope{width:min(94vw,max(150px,calc((var(--vvh,100dvh) - 52px - var(--drawer-h,96px) - 40px)*1.412)))}
+}

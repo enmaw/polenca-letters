@@ -151,7 +151,24 @@
         }
       }
       var addr = document.getElementById("envAddress");
-      if (addr) addr.style.fontFamily = s.envFont ? "'" + FAM[s.envFont] + "', cursive" : "";
+      if (addr) {
+        addr.textContent = String(s.to || "").trim() || "Para você";
+        addr.style.fontFamily = s.envFont ? "'" + FAM[s.envFont] + "', cursive" : "";
+      }
+      var from = document.getElementById("envFrom");
+      if (from) {
+        var remetente = String(s.from || "").trim();
+        var limpo = remetente.replace(/^(com\s+carinho|com\s+amor|com\s+saudade|beijos|abraços|atenciosamente|de)\s*[:,]?\s+/i, "");
+        if (limpo && limpo !== remetente) remetente = limpo;
+        from.textContent = remetente ? "De: " + remetente : "";
+      }
+      var stamp = document.getElementById("envStampImg");
+      if (stamp && s.stamp) {
+        var src = "assets/stickers/" + s.stamp + ".png";
+        if (stamp.getAttribute("src") !== src) stamp.src = src;
+      }
+      var pmDate = document.getElementById("envPostmarkDate");
+      if (pmDate) pmDate.textContent = postmarkText(s);
     },
     png: function (a, s, n) {
       var e = a.canvas.width, t = a.canvas.height;
@@ -185,6 +202,85 @@
       }
     }
   };
+
+  // na aba Envelope, o envelope de verdade fica na mesa pra customizar vendo
+  var envPreview = null, envHome = null, envNext = null, deskEl = null;
+  function restoreEnvelope() {
+    var env = document.getElementById("envelope");
+    if (!env || !envPreview || env.parentNode !== envPreview) return;
+    envHome.insertBefore(env, envNext);
+    env.tabIndex = 0;
+    envPreview.hidden = true;
+    if (deskEl) deskEl.classList.remove("show-envelope");
+  }
+  function syncPreview() {
+    var env = document.getElementById("envelope");
+    if (!env || !envPreview) return;
+    var tab = document.querySelector('.tabs button[aria-selected="true"]');
+    var panel = document.getElementById("editorPanel");
+    var overlay = document.getElementById("envOverlay");
+    var mobile = window.matchMedia("(max-width: 760px)").matches;
+    var recipient = document.body.classList.contains("recipient") ||
+      (window.PolencaEditor && PolencaEditor.isRecipient());
+    var want = tab && tab.dataset.tab === "envelope" && !recipient &&
+      !(overlay && overlay.classList.contains("show")) &&
+      (!mobile || (panel && panel.classList.contains("drawer-open")));
+    if (!want) { restoreEnvelope(); return; }
+    if (env.parentNode !== envPreview) {
+      if (window.PolencaEditor) PolencaEditor.deselect();
+      env.classList.remove("open", "out", "gone");
+      envPreview.appendChild(env);
+      env.tabIndex = -1;
+    }
+    envPreview.hidden = false;
+    if (deskEl) deskEl.classList.add("show-envelope");
+    window.PolencaExtra.envelope(state());
+  }
+  function buildPreview() {
+    deskEl = document.querySelector(".desk");
+    var env = document.getElementById("envelope");
+    if (!deskEl || !env || document.getElementById("envPreview")) return;
+    envHome = env.parentNode;
+    envNext = document.getElementById("envLetterWrap");
+    envPreview = el("div", "env-preview");
+    envPreview.id = "envPreview";
+    envPreview.hidden = true;
+    envPreview.setAttribute("aria-hidden", "true");
+    deskEl.appendChild(envPreview);
+    // ver envelope: devolve pro overlay antes de abrir
+    document.addEventListener("click", function (e) {
+      if (e.target.closest &&
+          e.target.closest("#envelopeBtn, #envelopeBtn2, #mobileEnvelopeBtn")) {
+        restoreEnvelope();
+      }
+    }, true);
+    // campos que nao passam pelo render geral
+    ["toIn", "fromIn"].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) n.addEventListener("input", function () {
+        window.PolencaExtra.envelope(state());
+      });
+    });
+    ["scheduleIn", "clearScheduleBtn", "stampRow", "collectionGrid"].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) n.addEventListener(id === "scheduleIn" ? "change" : "click", function () {
+        window.PolencaExtra.envelope(state());
+      });
+    });
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(syncPreview);
+      var panel = document.getElementById("editorPanel");
+      var overlay = document.getElementById("envOverlay");
+      if (panel) obs.observe(panel, { attributes: true, attributeFilter: ["class"] });
+      if (overlay) obs.observe(overlay, { attributes: true, attributeFilter: ["class"] });
+      obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      document.querySelectorAll(".tabs button").forEach(function (b) {
+        obs.observe(b, { attributes: true, attributeFilter: ["aria-selected"] });
+      });
+    }
+    window.addEventListener("resize", syncPreview);
+    syncPreview();
+  }
 
   // guardar a cartinha recebida
   function buildSave() {
@@ -225,6 +321,7 @@
 
   // novidades
   var NOVIDADES = [
+    { id: "2026-12-16e", quando: "16 de dezembro", texto: "Na aba Envelope, agora o envelope fica na mesa enquanto você escolhe selo, cor e lacre. Bem mais fácil de ver como ele vai chegar." },
     { id: "2026-12-16d", quando: "16 de dezembro", texto: "Letra nova pra escolher, tinta de caneta com nome, fita washi na folha, envelope colorido com lacre de cera e um cantinho pra guardar as cartinhas que você recebe. Dá uma olhada!" },
     { id: "2026-12-16c", quando: "16 de dezembro", texto: "Papéis novos na aba Papel: caderno rosa, fichário, rendado, mapa antigo e mais." },
     { id: "2026-12-16b", quando: "16 de dezembro", texto: "Chegaram os temas do ano todo: Ano Novo, Carnaval, Dia das Mães, Festa Junina e Halloween. Na época de cada um, o site já abre vestindo ele." },
@@ -283,6 +380,7 @@
   }
 
   buildControls();
+  buildPreview();
   buildSave();
   buildNews();
   if (window.PolencaEditor) PolencaExtra.render(state());
