@@ -398,7 +398,16 @@
   var printOv = document.getElementById("printOverlay");
   if (printOv && window.MutationObserver) {
     new MutationObserver(function () {
-      if (printOv.classList.contains("show")) syncPrint();
+      if (!printOv.classList.contains("show")) return;
+      syncPrint();
+      /* sempre abre no topo, na folha 1 (quem rola e o printScaleWrap) */
+      var wrap = document.getElementById("printScaleWrap");
+      printOv.scrollTop = 0;
+      if (wrap) wrap.scrollTop = 0;
+      requestAnimationFrame(function () {
+        printOv.scrollTop = 0;
+        if (wrap) wrap.scrollTop = 0;
+      });
     }).observe(printOv, { attributes: true, attributeFilter: ["class"] });
   }
 

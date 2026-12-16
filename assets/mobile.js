@@ -60,6 +60,8 @@
     new ResizeObserver(function () { syncLetterScale(); }).observe(letter);
   }
   if (letter) letter.addEventListener("transitionend", syncLetterScale);
+  /* gaveta terminou de mexer: realinha a selecao do sticker */
+  panel.addEventListener("transitionend", syncLetterScale);
 
   var TAB_NAMES = {
     texto: "Texto", papel: "Papel", letra: "Letra", stickers: "Stickers",
@@ -259,7 +261,17 @@
     if (!mq.matches || !open) return;
     var t = e.target;
     if (t.closest && (t.closest(".stk-btn") || t.closest(".theme-stickers button"))) {
+      /* fecha sem animar: o sticker nasce ja no tamanho final,
+         com caixa/alcas/barra alinhadas (sem esperar a gaveta) */
+      panel.classList.add("drawer-instant");
       closeDrawer();
+      syncLetterScale();
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          panel.classList.remove("drawer-instant");
+          syncLetterScale();
+        });
+      });
     }
   }, true);
   var photoIn = document.getElementById("photoIn");

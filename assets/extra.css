@@ -90,3 +90,16 @@ html.recipient-mode .account-overlay.show{display:flex !important;z-index:130}
 .news-sheet{max-height:calc(100dvh - 78px);padding:20px 20px 18px}
 .env-seal.wax{width:min(58px,15vw);height:min(58px,15vw)}
 }
+/* gaveta fecha na hora ao colar sticker */
+.panel.drawer-instant{transition:none}
+/* novidades: titulo/X e Entendi fixos, so a lista rola */
+.news-sheet{display:flex;flex-direction:column;overflow:hidden}
+.news-sheet .dlg-head{flex:none;padding-right:44px}
+.news-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.news-foot{flex:none;padding-top:10px}
+@media (max-width:760px){
+/* pontinho no presente, inteiro e sem invadir o Entrar */
+.mobile-news-btn .news-dot{top:1px;right:0}
+#newsOverlay{padding:calc(60px + env(safe-area-inset-top,0px)) 10px calc(10px + var(--safe-b,0px));align-items:center}
+.news-sheet{max-height:100%}
+}
