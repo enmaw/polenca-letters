@@ -1293,3 +1293,62 @@ button.col-item{background:none;border:0;padding:0;margin:0;width:100%;
   #printOverlay .print-wrap{height:auto;display:block;}
   #printScaleWrap{overflow:visible;}
 }
+
+.paper-ano-novo{background:
+  radial-gradient(circle at 12px 12px, rgba(214,164,32,.55) 4px, transparent 5px) 0 0/56px 56px,
+  radial-gradient(circle at 38px 38px, rgba(47,74,138,.45) 3px, transparent 4px) 0 0/56px 56px,
+  radial-gradient(circle at 24px 52px, rgba(255,255,255,.95) 3px, transparent 4px) 0 0/56px 56px,
+  linear-gradient(180deg,rgba(255,243,205,.72),rgba(255,236,190,.72)),
+  url(papers/papel-branco.jpg) center/cover no-repeat #fdf6df;
+  border:8px solid #c9a227;outline:3px dashed rgba(47,74,138,.5);outline-offset:-18px;}
+.paper-carnaval{background:
+  radial-gradient(circle at 10px 14px, rgba(214,58,47,.5) 4px, transparent 5px) 0 0/58px 58px,
+  radial-gradient(circle at 34px 30px, rgba(30,122,79,.5) 4px, transparent 5px) 0 0/58px 58px,
+  radial-gradient(circle at 18px 48px, rgba(124,63,140,.45) 4px, transparent 5px) 0 0/58px 58px,
+  radial-gradient(circle at 46px 52px, rgba(240,180,41,.6) 3px, transparent 4px) 0 0/58px 58px,
+  linear-gradient(180deg,rgba(255,248,230,.66),rgba(255,240,214,.66)),
+  url(papers/papel-branco.jpg) center/cover no-repeat #fff7e8;
+  border:8px solid #7c3f8c;outline:3px dashed rgba(214,58,47,.5);outline-offset:-18px;}
+.paper-maes{background:
+  radial-gradient(circle at 12px 12px, rgba(231,84,128,.4) 5px, transparent 6px) 0 0/54px 54px,
+  radial-gradient(circle at 38px 38px, rgba(120,180,120,.45) 4px, transparent 5px) 0 0/54px 54px,
+  radial-gradient(circle at 24px 52px, rgba(255,255,255,.95) 3px, transparent 4px) 0 0/54px 54px,
+  linear-gradient(180deg,rgba(255,240,238,.7),rgba(255,228,224,.7)),
+  url(papers/papel-branco.jpg) center/cover no-repeat #fff3f0;
+  border:8px solid #e75480;outline:3px dashed rgba(120,180,120,.55);outline-offset:-18px;}
+.paper-junina{background:
+  repeating-linear-gradient(90deg,rgba(214,58,47,.20) 0 22px,transparent 22px 44px),
+  repeating-linear-gradient(180deg,rgba(214,58,47,.20) 0 22px,transparent 22px 44px),
+  url(papers/papel-branco.jpg) center/cover no-repeat #fffaf0;
+  border:8px solid #d63a2f;outline:3px dashed rgba(240,180,41,.6);outline-offset:-18px;}
+.paper-halloween{background:
+  radial-gradient(circle at 12px 14px, rgba(240,140,40,.5) 5px, transparent 6px) 0 0/56px 56px,
+  radial-gradient(circle at 38px 36px, rgba(90,60,140,.45) 4px, transparent 5px) 0 0/56px 56px,
+  radial-gradient(circle at 22px 52px, rgba(60,50,80,.4) 3px, transparent 4px) 0 0/56px 56px,
+  linear-gradient(180deg,rgba(240,230,255,.7),rgba(230,216,250,.7)),
+  url(papers/papel-branco.jpg) center/cover no-repeat #f3eafd;
+  border:8px solid #5a3c8c;outline:3px dashed rgba(240,140,40,.55);outline-offset:-18px;}
+
+.news-btn{position:relative;margin:12px 0 0 auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+  background:transparent;border:2px dashed var(--line);border-radius:3px;padding:5px 10px;cursor:pointer;
+  font-family:"Patrick Hand",cursive;font-size:15px;color:var(--ink);}
+.news-btn .icn{width:20px;height:20px;}
+.news-dot{position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--card);}
+.news-dot[hidden]{display:none;}
+#newsOverlay{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(46,32,24,.86);}
+#newsOverlay.show{display:flex;}
+.news-sheet{max-width:420px;width:100%;max-height:calc(100dvh - 36px);overflow-y:auto;}
+.news-list{list-style:none;margin:6px 0 14px;padding:0;}
+.news-list li{padding:9px 2px;border-bottom:2px dashed var(--line);font-size:16px;line-height:1.35;}
+.news-list li:last-child{border-bottom:0;}
+.news-list .news-when{display:block;font-family:"Special Elite",monospace;font-size:12px;color:var(--muted);margin-bottom:2px;}
+@media(max-width:760px){
+  .news-btn{display:none;}
+  .mobile-news-btn{position:relative;}
+  #newsOverlay{height:var(--vvh,100dvh);max-height:var(--vvh,100dvh);z-index:125;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + var(--safe-b));}
+  .news-sheet{max-height:100%;}
+}
+@media print{ .news-btn,#newsOverlay{display:none !important;} }
