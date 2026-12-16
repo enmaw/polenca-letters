@@ -26,10 +26,6 @@
   }
 
   function syncEnvScale() {
-    if (!mq.matches) {
-      document.documentElement.style.removeProperty("--env-letter-scale");
-      return;
-    }
     var wrap = document.getElementById("envLetterWrap");
     var clone = wrap && wrap.querySelector(".letter");
     var w = clone ? clone.getBoundingClientRect().width : 0;

@@ -296,7 +296,18 @@
     if (t) { t.classList.remove("show"); t.textContent = ""; }
     ov.classList.add("show");
   }
-  function hideOverlay(ov) { ov.classList.remove("show"); }
+  function hideOverlay(ov) {
+    ov.classList.remove("show");
+    ov.querySelectorAll('input[type="email"],input[type="password"],.auth-pw-input').forEach(function (i) {
+      i.value = "";
+      if (i.classList.contains("auth-pw-input")) i.type = "password";
+    });
+    ov.querySelectorAll(".auth-toggle").forEach(function (t) {
+      t.textContent = "mostrar";
+      t.setAttribute("aria-pressed", "false");
+      t.setAttribute("aria-label", "Mostrar senha");
+    });
+  }
   function openAuth(mode) {
     if (setAuthMode) setAuthMode(mode || "login");
     showOverlay(authOverlay);
