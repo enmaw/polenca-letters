@@ -49,10 +49,6 @@
   }
   function syncLetterScale() {
     if (!letter) return;
-    if (!mq.matches) {
-      document.documentElement.style.removeProperty("--letter-scale");
-      return;
-    }
     var w = letter.getBoundingClientRect().width;
     if (w > 0) {
       document.documentElement.style.setProperty(
@@ -101,7 +97,7 @@
     if (!mq.matches) {
       panel.style.height = "";
       document.documentElement.style.removeProperty("--drawer-h");
-      document.documentElement.style.removeProperty("--letter-scale");
+      syncLetterScale();
     } else {
       setDrawer(open ? (full ? fullH() : defaultH()) : CLOSED);
     }
