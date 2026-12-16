@@ -102,9 +102,10 @@
          ["lilas", "Lilás", null, "#cdb2e2"]]));
       boxes.push(choices(group(w2, "Lacre de cera"), "seal",
         [[null, "Sem lacre"],
-         ["coracao", "Coração", null, null, "assets/seals/lacre-coracao.png"],
-         ["estrela", "Estrela", null, null, "assets/seals/lacre-estrela.png"],
-         ["pata", "Patinha", null, null, "assets/seals/lacre-pata.png"]]));
+         ["coracao", "Coração", null, null, "assets/seals/cera-coracao-fofo.png"],
+         ["flor", "Florzinha", null, null, "assets/seals/cera-flor-fofo.png"],
+         ["estrela", "Lua e estrela", null, null, "assets/seals/cera-estrela-fofo.png"],
+         ["pata", "Patinha", null, null, "assets/seals/cera-pata-fofo.png"]]));
       boxes.push(choices(group(w2, "Fonte do nome no envelope"), "envFont",
         [[null, "Padrão (Caveat)", "Caveat"]].concat(FONTS.map(function (f) { return [f[0], f[1], f[1]]; }))));
       var dateTitle = env.querySelectorAll(".section-title");
@@ -144,7 +145,7 @@
       var seal = document.querySelector(".env-seal");
       if (seal) {
         if (s.seal) {
-          seal.src = "assets/seals/lacre-" + s.seal + ".png";
+          seal.src = "assets/seals/cera-" + s.seal + "-fofo.png";
           seal.hidden = false;
           seal.classList.add("wax");
         } else {
@@ -225,8 +226,7 @@
     var recipient = document.body.classList.contains("recipient") ||
       (window.PolencaEditor && PolencaEditor.isRecipient());
     var want = tab && tab.dataset.tab === "envelope" && !recipient &&
-      !(overlay && overlay.classList.contains("show")) &&
-      (!mobile || (panel && panel.classList.contains("drawer-open")));
+      !(overlay && overlay.classList.contains("show"));
     if (!want) { restoreEnvelope(); return; }
     if (env.parentNode !== envPreview) {
       if (window.PolencaEditor) PolencaEditor.deselect();
@@ -252,7 +252,7 @@
     // ver envelope: devolve pro overlay antes de abrir
     document.addEventListener("click", function (e) {
       if (e.target.closest &&
-          e.target.closest("#envelopeBtn, #envelopeBtn2, #mobileEnvelopeBtn")) {
+          e.target.closest("#envelopeBtn, #mobileEnvelopeBtn")) {
         restoreEnvelope();
       }
     }, true);
@@ -323,6 +323,7 @@
 
   // novidades
   var NOVIDADES = [
+    { id: "2026-12-16f", quando: "16 de dezembro", texto: "Os lacres de cera ficaram mais fofinhos: coração rosa, florzinha, lua com estrela e patinha verde. Espia na aba Envelope." },
     { id: "2026-12-16e", quando: "16 de dezembro", texto: "Na aba Envelope, agora o envelope fica na mesa enquanto você escolhe selo, cor e lacre. Bem mais fácil de ver como ele vai chegar." },
     { id: "2026-12-16d", quando: "16 de dezembro", texto: "Letra nova pra escolher, tinta de caneta com nome, fita washi na folha, envelope colorido com lacre de cera e um cantinho pra guardar as cartinhas que você recebe. Dá uma olhada!" },
     { id: "2026-12-16c", quando: "16 de dezembro", texto: "Papéis novos na aba Papel: caderno rosa, fichário, rendado, mapa antigo e mais." },
@@ -338,10 +339,6 @@
       visto = localStorage.getItem(chave);
       jaUsava = !!(localStorage.getItem("cartinhas-selos-v1") || localStorage.getItem("polenca-links-locais-v1"));
     } catch (e) {}
-    if (!visto && !jaUsava) {
-      try { localStorage.setItem(chave, NOVIDADES[0].id); } catch (e) {}
-      visto = NOVIDADES[0].id;
-    }
     var temNova = visto !== NOVIDADES[0].id;
     function pontinho() {
       ["newsDot", "mobileNewsDot"].forEach(function (id) {
@@ -394,7 +391,7 @@
         seal = el("img", "nf-seal"); seal.alt = "";
         net.querySelector(".net-front").appendChild(seal);
       }
-      seal.src = "assets/seals/lacre-" + s.seal + ".png";
+      seal.src = "assets/seals/cera-" + s.seal + "-fofo.png";
       seal.hidden = false;
     } else if (seal) seal.hidden = true;
   }
