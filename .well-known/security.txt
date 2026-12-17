@@ -1,0 +1,3 @@
+Contact: https://github.com/enmaw/polenca-letters/issues
+Preferred-Languages: pt, en
+Canonical: https://polenca-letters.vercel.app/.well-known/security.txt
