@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://polenca-letters.vercel.app/sitemap.xml
